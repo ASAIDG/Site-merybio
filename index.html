@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MERYBIO – Cosmétiques Naturels & Forever Maroc</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold:#C9A84C; --gold-light:#E8C97A; --terracotta:#B5522A;
+  --cream:#FAF6EF; --ivory:#F3EDE1; --dark:#1A1208; --moss:#4A5E3A;
+  --moss-light:#6B8A52; --sand:#D4B896; --text:#2E2010; --muted:#7A6B52;
+  --border:#E0D5C5; --white:#FFFFFF; --forever-blue:#003087;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:var(--ivory);}::-webkit-scrollbar-thumb{background:var(--gold);}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(250,246,239,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(–border);}
+.header-top{text-align:center;padding:7px 2rem;background:var(–gold);color:var(–dark);font-size:11.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;}
+.header-main{display:flex;align-items:center;justify-content:space-between;padding:.9rem 5%;}
+
+/* SVG LOGO in header */
+.logo-svg-wrap{cursor:pointer;display:flex;align-items:center;gap:.8rem;}
+.logo-svg-wrap svg{width:52px;height:52px;}
+.logo-text{font-family:‘Cormorant Garamond’,serif;font-size:2rem;font-weight:300;letter-spacing:5px;color:var(–dark);line-height:1;}
+.logo-text span{color:var(–gold);}
+.logo-sub{font-size:9px;letter-spacing:3px;color:var(–muted);text-transform:uppercase;}
+
+nav{display:flex;gap:1.8rem;}
+nav a{font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:var(–text);text-decoration:none;cursor:pointer;font-weight:500;position:relative;transition:color .3s;}
+nav a::after{content:’’;position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(–gold);transition:width .3s;}
+nav a:hover{color:var(–gold);}nav a:hover::after{width:100%;}
+
+.header-actions{display:flex;align-items:center;gap:1rem;}
+.icon-btn{background:none;border:none;cursor:pointer;color:var(–text);font-size:20px;display:flex;align-items:center;position:relative;transition:color .3s;}
+.icon-btn:hover{color:var(–gold);}
+.cart-badge{position:absolute;top:-6px;right:-6px;background:var(–terracotta);color:#fff;font-size:10px;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;}
+
+/* USER MENU */
+.user-menu{position:relative;}
+.user-dropdown{position:absolute;top:calc(100% + 8px);right:0;background:#fff;border:1px solid var(–border);min-width:190px;box-shadow:0 10px 30px rgba(26,18,8,0.12);display:none;z-index:200;}
+.user-menu:hover .user-dropdown{display:block;}
+.user-dropdown a{display:block;padding:11px 16px;font-size:13px;color:var(–text);cursor:pointer;border-bottom:1px solid var(–border);text-decoration:none;transition:background .2s;}
+.user-dropdown a:last-child{border:none;}
+.user-dropdown a:hover{background:var(–cream);color:var(–gold);}
+.user-info-bar{display:none;align-items:center;gap:.5rem;font-size:12px;color:var(–muted);}
+.user-info-bar.visible{display:flex;}
+.user-avatar{width:28px;height:28px;background:var(–gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(–dark);font-weight:700;}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;background:linear-gradient(135deg,#1A1208 0%,#2E1E0A 45%,#3D2810 100%);}
+.hero-bg{position:absolute;inset:0;background-image:radial-gradient(circle at 20% 50%,rgba(201,168,76,.15) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(181,82,42,.1) 0%,transparent 40%);}
+.hero-ornament{position:absolute;top:50%;right:7%;transform:translateY(-50%);width:460px;height:460px;border:1px solid rgba(201,168,76,.18);border-radius:50%;animation:rot 30s linear infinite;}
+.hero-ornament::before{content:’’;position:absolute;inset:28px;border:1px solid rgba(201,168,76,.12);border-radius:50%;}
+@keyframes rot{to{transform:translateY(-50%) rotate(360deg);}}
+.hero-logo-center{position:absolute;top:50%;right:7%;transform:translate(0,-50%);width:460px;height:460px;display:flex;align-items:center;justify-content:center;}
+.hero-logo-center svg{width:300px;height:300px;opacity:.18;}
+.hero-content{position:relative;z-index:2;padding:120px 5% 80px;max-width:680px;}
+.hero-tag{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(–gold);margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;}
+.hero-tag::before{content:’’;width:38px;height:1px;background:var(–gold);}
+.hero h1{font-family:‘Cormorant Garamond’,serif;font-size:4.8rem;font-weight:300;color:var(–cream);line-height:1.1;margin-bottom:1.5rem;}
+.hero h1 em{font-style:italic;color:var(–gold-light);}
+.hero p{font-size:15px;color:rgba(250,246,239,.68);line-height:1.8;margin-bottom:2.5rem;max-width:490px;}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary{background:var(–gold);color:var(–dark);border:none;padding:15px 38px;font-family:‘Jost’,sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.btn-primary:hover{background:var(–gold-light);transform:translateY(-2px);}
+.btn-outline{background:transparent;color:var(–cream);border:1px solid rgba(250,246,239,.3);padding:15px 38px;font-family:‘Jost’,sans-serif;font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.btn-outline:hover{border-color:var(–gold);color:var(–gold);}
+.hero-stats{position:absolute;bottom:50px;right:5%;display:flex;gap:3rem;z-index:2;}
+.stat-num{font-family:‘Cormorant Garamond’,serif;font-size:2.5rem;font-weight:300;color:var(–gold);display:block;}
+.stat-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(250,246,239,.45);}
+
+/* SECTIONS */
+section{padding:75px 5%;}
+.section-header{text-align:center;margin-bottom:3.5rem;}
+.section-tag{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(–gold);margin-bottom:1rem;display:block;}
+.section-title{font-family:‘Cormorant Garamond’,serif;font-size:2.8rem;font-weight:300;color:var(–dark);line-height:1.2;}
+.section-title em{font-style:italic;color:var(–moss);}
+.section-divider{width:55px;height:1px;background:var(–gold);margin:1.2rem auto;}
+
+/* CATEGORIES */
+.categories-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;}
+.category-card{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:3/4;border:1px solid var(–border);transition:transform .3s;}
+.category-card:hover{transform:translateY(-6px);}
+.category-card-bg{position:absolute;inset:0;transition:transform .6s;display:flex;align-items:center;justify-content:center;font-size:72px;}
+.category-card:hover .category-card-bg{transform:scale(1.06);}
+.category-card-content{position:absolute;bottom:0;left:0;right:0;padding:1.8rem;background:linear-gradient(to top,rgba(26,18,8,.92) 0%,transparent 100%);}
+.category-card-content h3{font-family:‘Cormorant Garamond’,serif;font-size:1.4rem;font-weight:400;color:var(–cream);margin-bottom:.3rem;}
+.category-card-content span{font-size:10px;letter-spacing:2px;color:var(–gold);text-transform:uppercase;}
+.cat-forever{background:linear-gradient(135deg,#003087,#1a4fa0);}
+.cat-argan{background:linear-gradient(135deg,#8B4513,#C4752A);}
+.cat-bio{background:linear-gradient(135deg,#2D5016,#4A7C2E);}
+.cat-soins{background:linear-gradient(135deg,#6B2D6B,#B5479C);}
+
+/* PRODUCTS */
+.products-section{background:var(–ivory);}
+.filter-bar{display:flex;gap:.5rem;margin-bottom:2.5rem;flex-wrap:wrap;justify-content:center;}
+.filter-btn{padding:9px 22px;border:1px solid var(–border);background:transparent;font-family:‘Jost’,sans-serif;font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(–muted);cursor:pointer;transition:all .3s;}
+.filter-btn.active,.filter-btn:hover{background:var(–dark);color:var(–gold);border-color:var(–dark);}
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8rem;}
+
+/* PRODUCT CARD */
+.product-card{background:#fff;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;cursor:pointer;border:1px solid transparent;}
+.product-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(26,18,8,.1);border-color:var(–border);}
+.product-img{aspect-ratio:1;background:var(–cream);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.product-img img{width:100%;height:100%;object-fit:contain;padding:10px;transition:transform .4s;}
+.product-card:hover .product-img img{transform:scale(1.05);}
+.product-img .emoji-fallback{font-size:72px;}
+.product-badge{position:absolute;top:10px;left:10px;padding:4px 9px;font-size:9.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;z-index:2;}
+.badge-forever{background:var(–forever-blue);color:#fff;}
+.badge-bio{background:var(–moss);color:#fff;}
+.badge-new{background:var(–terracotta);color:#fff;}
+.badge-promo{background:var(–gold);color:var(–dark);}
+.product-actions{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;opacity:0;transition:opacity .3s;z-index:2;}
+.product-card:hover .product-actions{opacity:1;}
+.product-action-btn{width:34px;height:34px;background:#fff;border:1px solid var(–border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;transition:all .3s;}
+.product-action-btn:hover{background:var(–gold);border-color:var(–gold);}
+.product-info{padding:1.1rem;}
+.product-brand{font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(–muted);margin-bottom:.3rem;}
+.stars{color:var(–gold);font-size:11px;margin-bottom:.3rem;}
+.product-name{font-family:‘Cormorant Garamond’,serif;font-size:1.05rem;font-weight:400;color:var(–dark);margin-bottom:.3rem;line-height:1.3;}
+.product-desc{font-size:11.5px;color:var(–muted);margin-bottom:.9rem;line-height:1.5;}
+.product-footer{display:flex;align-items:center;justify-content:space-between;}
+.product-price{font-family:‘Cormorant Garamond’,serif;font-size:1.35rem;color:var(–dark);}
+.old-price{font-size:.85rem;color:var(–muted);text-decoration:line-through;margin-right:5px;}
+.add-cart-btn{background:var(–dark);color:var(–gold);border:none;padding:9px 18px;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .3s;font-family:‘Jost’,sans-serif;font-weight:600;}
+.add-cart-btn:hover{background:var(–gold);color:var(–dark);}
+
+/* FOREVER SECTION */
+.forever-section{background:linear-gradient(135deg,#001d5e 0%,#003087 55%,#001d5e 100%);color:#fff;position:relative;overflow:hidden;}
+.forever-section::before{content:’’;position:absolute;top:-80px;right:-80px;width:360px;height:360px;border:1px solid rgba(255,255,255,.04);border-radius:50%;}
+.forever-section .section-title{color:#fff;}
+.forever-section .section-title em{color:var(–gold-light);}
+.forever-section .section-tag{color:var(–gold-light);}
+.forever-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+.forever-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:1.8rem;transition:all .3s;backdrop-filter:blur(10px);}
+.forever-card:hover{background:rgba(201,168,76,.1);border-color:rgba(201,168,76,.3);transform:translateY(-4px);}
+.forever-card-img{width:100%;height:160px;object-fit:contain;margin-bottom:1rem;border-radius:4px;background:rgba(255,255,255,.05);padding:8px;}
+.forever-card h3{font-family:‘Cormorant Garamond’,serif;font-size:1.2rem;font-weight:400;color:#fff;margin-bottom:.4rem;}
+.forever-card p{font-size:12.5px;color:rgba(255,255,255,.58);line-height:1.6;margin-bottom:.8rem;}
+.forever-price{font-family:‘Cormorant Garamond’,serif;font-size:1.2rem;color:var(–gold-light);}
+.forever-add-btn{width:100%;background:transparent;color:var(–gold-light);border:1px solid rgba(201,168,76,.4);padding:9px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .3s;font-family:‘Jost’,sans-serif;margin-top:.8rem;}
+.forever-add-btn:hover{background:var(–gold);color:var(–dark);border-color:var(–gold);}
+
+/* MAROC */
+.maroc-section{background:var(–cream);}
+.maroc-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;align-items:center;}
+.maroc-main-img{width:100%;aspect-ratio:4/5;background:linear-gradient(135deg,#8B4513,#C4752A,#D4A85A);display:flex;align-items:center;justify-content:center;font-size:110px;position:relative;}
+.maroc-accent{position:absolute;bottom:-28px;right:-28px;width:190px;height:190px;background:var(–moss);display:flex;align-items:center;justify-content:center;font-size:58px;border:5px solid var(–cream);}
+.maroc-list{list-style:none;margin:1.5rem 0;}
+.maroc-list li{padding:.9rem 0;border-bottom:1px solid var(–border);display:flex;align-items:center;gap:1rem;font-size:13.5px;}
+.maroc-list li::before{content:‘✦’;color:var(–gold);font-size:9px;flex-shrink:0;}
+
+/* SHIPPING */
+.shipping-section{background:var(–dark);color:#fff;}
+.shipping-section .section-title{color:#fff;}.shipping-section .section-title em{color:var(–gold);}
+.shipping-section .section-tag{color:var(–gold);}
+.shipping-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem;}
+.shipping-card{border:1px solid rgba(201,168,76,.2);padding:2.2rem 1.8rem;text-align:center;transition:all .3s;}
+.shipping-card:hover{border-color:var(–gold);background:rgba(201,168,76,.05);}
+.shipping-icon{font-size:46px;margin-bottom:1.3rem;}
+.shipping-card h3{font-family:‘Cormorant Garamond’,serif;font-size:1.45rem;font-weight:400;color:var(–gold);margin-bottom:.9rem;}
+.shipping-card p{font-size:13.5px;color:rgba(255,255,255,.58);line-height:1.7;}
+.sh{color:var(–gold);font-weight:600;}
+
+/* PAYMENT */
+.payment-section{background:var(–ivory);}
+.payment-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;max-width:820px;margin:0 auto;}
+.payment-card{background:#fff;padding:2.8rem 2.2rem;text-align:center;border:1px solid var(–border);transition:all .3s;}
+.payment-card:hover{border-color:var(–gold);transform:translateY(-4px);box-shadow:0 14px 36px rgba(26,18,8,.08);}
+.payment-icon{font-size:52px;margin-bottom:1.3rem;}
+.payment-card h3{font-family:‘Cormorant Garamond’,serif;font-size:1.55rem;font-weight:400;color:var(–dark);margin-bottom:.7rem;}
+.payment-card p{font-size:13.5px;color:var(–muted);line-height:1.7;}
+.cih-badge{display:inline-flex;align-items:center;gap:.5rem;background:#E8303A;color:#fff;padding:6px 14px;font-size:11px;font-weight:700;letter-spacing:1px;margin-top:1rem;border-radius:2px;}
+
+/* MODALS */
+.modal-overlay{position:fixed;inset:0;background:rgba(26,18,8,.72);backdrop-filter:blur(4px);z-index:2000;display:none;align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.active{display:flex;}
+.modal{background:var(–cream);width:100%;max-width:500px;max-height:90vh;overflow-y:auto;position:relative;animation:mIn .3s ease;}
+@keyframes mIn{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+.modal-header{padding:1.8rem 2.2rem 1rem;border-bottom:1px solid var(–border);display:flex;align-items:center;justify-content:space-between;}
+.modal-header h2{font-family:‘Cormorant Garamond’,serif;font-size:1.75rem;font-weight:400;color:var(–dark);}
+.modal-close{background:none;border:none;font-size:22px;cursor:pointer;color:var(–muted);transition:color .3s;}
+.modal-close:hover{color:var(–dark);}
+.modal-body{padding:1.8rem 2.2rem;}
+.modal-footer{padding:.8rem 2.2rem 2rem;}
+.form-group{margin-bottom:1.3rem;}
+.form-group label{display:block;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(–muted);margin-bottom:.5rem;font-weight:500;}
+.form-group input,.form-group select{width:100%;padding:13px 15px;border:1px solid var(–border);background:#fff;font-family:‘Jost’,sans-serif;font-size:14px;color:var(–text);outline:none;transition:border-color .3s;}
+.form-group input:focus,.form-group select:focus{border-color:var(–gold);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.modal-submit{width:100%;background:var(–dark);color:var(–gold);border:none;padding:15px;font-family:‘Jost’,sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.modal-submit:hover{background:var(–gold);color:var(–dark);}
+.modal-switch{text-align:center;margin-top:1.2rem;font-size:13px;color:var(–muted);}
+.modal-switch a{color:var(–gold);cursor:pointer;text-decoration:underline;}
+
+/* CART */
+.cart-overlay{position:fixed;inset:0;background:rgba(26,18,8,.5);z-index:1999;display:none;}
+.cart-overlay.active{display:block;}
+.cart-sidebar{position:fixed;right:-430px;top:0;bottom:0;width:420px;background:var(–cream);z-index:2000;transition:right .4s ease;display:flex;flex-direction:column;box-shadow:-8px 0 36px rgba(26,18,8,.13);}
+.cart-sidebar.open{right:0;}
+.cart-header{padding:1.8rem;border-bottom:1px solid var(–border);display:flex;align-items:center;justify-content:space-between;}
+.cart-header h2{font-family:‘Cormorant Garamond’,serif;font-size:1.55rem;font-weight:400;}
+.cart-items{flex:1;overflow-y:auto;padding:1.3rem;}
+.cart-item{display:flex;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(–border);}
+.cart-item-img{width:68px;height:68px;background:var(–ivory);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;}
+.cart-item-img img{width:100%;height:100%;object-fit:contain;padding:4px;}
+.cart-item-img .e{font-size:28px;}
+.cart-item-info{flex:1;}
+.cart-item-name{font-family:‘Cormorant Garamond’,serif;font-size:.98rem;color:var(–dark);margin-bottom:.2rem;}
+.cart-item-brand{font-size:10px;color:var(–muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:.4rem;}
+.cart-item-controls{display:flex;align-items:center;gap:.7rem;}
+.qty-btn{width:25px;height:25px;border:1px solid var(–border);background:#fff;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.qty-btn:hover{background:var(–dark);color:#fff;}
+.qty-value{font-size:13px;color:var(–text);min-width:18px;text-align:center;}
+.cart-item-price{font-family:‘Cormorant Garamond’,serif;font-size:1.05rem;color:var(–dark);align-self:center;}
+.cart-remove{background:none;border:none;color:var(–muted);cursor:pointer;font-size:15px;align-self:flex-start;transition:color .2s;}
+.cart-remove:hover{color:var(–terracotta);}
+.cart-footer{padding:1.3rem 1.8rem;border-top:1px solid var(–border);}
+.cart-line{display:flex;justify-content:space-between;padding:5px 0;font-size:13.5px;color:var(–muted);}
+.cart-line.total{font-family:‘Cormorant Garamond’,serif;font-size:1.35rem;color:var(–dark);margin-top:.7rem;padding-top:.7rem;border-top:1px solid var(–border);}
+.cart-checkout-btn{width:100%;background:var(–dark);color:var(–gold);border:none;padding:16px;font-family:‘Jost’,sans-serif;font-size:11.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .3s;margin-top:.9rem;}
+.cart-checkout-btn:hover{background:var(–gold);color:var(–dark);}
+.cart-empty{text-align:center;padding:3.5rem 2rem;color:var(–muted);}
+.cart-empty-icon{font-size:54px;opacity:.25;margin-bottom:.8rem;}
+
+/* CHECKOUT */
+.checkout-stitle{font-family:‘Cormorant Garamond’,serif;font-size:1.25rem;font-weight:400;color:var(–dark);margin-bottom:.9rem;padding-bottom:.5rem;border-bottom:1px solid var(–border);}
+.pay-option{border:1px solid var(–border);padding:.9rem 1.1rem;margin-bottom:.7rem;cursor:pointer;display:flex;align-items:center;gap:1rem;transition:all .2s;}
+.pay-option:hover{border-color:var(–gold);}
+.pay-option.sel{border-color:var(–gold);background:rgba(201,168,76,.05);}
+.pay-option input[type=radio]{accent-color:var(–gold);}
+.pay-option-info h4{font-size:13.5px;color:var(–dark);margin-bottom:.15rem;}
+.pay-option-info p{font-size:11.5px;color:var(–muted);}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;right:28px;background:var(–dark);color:var(–gold);padding:13px 22px;font-size:13px;font-family:‘Jost’,sans-serif;z-index:9999;transform:translateY(100px);opacity:0;transition:all .3s;max-width:290px;display:flex;align-items:center;gap:9px;letter-spacing:.3px;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* NEWSLETTER */
+.newsletter-section{background:var(–moss);color:#fff;text-align:center;padding:55px 5%;}
+.newsletter-section h2{font-family:‘Cormorant Garamond’,serif;font-size:2.4rem;font-weight:300;margin-bottom:.7rem;}
+.newsletter-section p{font-size:13.5px;color:rgba(255,255,255,.65);margin-bottom:1.8rem;}
+.newsletter-form{display:flex;max-width:480px;margin:0 auto;}
+.newsletter-form input{flex:1;padding:14px 18px;border:none;background:rgba(255,255,255,.13);color:#fff;font-family:‘Jost’,sans-serif;font-size:13.5px;outline:none;}
+.newsletter-form input::placeholder{color:rgba(255,255,255,.45);}
+.newsletter-form button{background:var(–gold);color:var(–dark);border:none;padding:14px 26px;font-family:‘Jost’,sans-serif;font-size:11.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:background .3s;}
+.newsletter-form button:hover{background:var(–gold-light);}
+
+/* FOOTER */
+footer{background:var(–dark);color:rgba(250,246,239,.65);padding:55px 5% 28px;}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(250,246,239,.09);}
+.footer-logo{font-family:‘Cormorant Garamond’,serif;font-size:1.9rem;font-weight:300;letter-spacing:5px;color:var(–cream);margin-bottom:.9rem;}
+.footer-logo span{color:var(–gold);}
+.footer-desc{font-size:12.5px;line-height:1.8;margin-bottom:1.3rem;}
+.footer-socials{display:flex;gap:.9rem;}
+.social-btn{width:36px;height:36px;border:1px solid rgba(250,246,239,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;transition:all .3s;text-decoration:none;color:rgba(250,246,239,.65);}
+.social-btn:hover{border-color:var(–gold);color:var(–gold);}
+.footer-col h4{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(–gold);margin-bottom:1.3rem;}
+.footer-col ul{list-style:none;}
+.footer-col ul li{padding:4px 0;font-size:12.5px;cursor:pointer;transition:color .2s;}
+.footer-col ul li:hover{color:var(–cream);}
+.footer-bottom{text-align:center;font-size:11.5px;color:rgba(250,246,239,.28);}
+
+/* ADMIN PANEL */
+.admin-panel{position:fixed;bottom:20px;left:20px;z-index:3000;}
+.admin-toggle{background:var(–dark);color:var(–gold);border:1px solid var(–gold);padding:10px 16px;font-family:‘Jost’,sans-serif;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.admin-toggle:hover{background:var(–gold);color:var(–dark);}
+.admin-modal-overlay{position:fixed;inset:0;background:rgba(26,18,8,.8);z-index:4000;display:none;align-items:flex-start;justify-content:center;padding:80px 1rem 1rem;overflow-y:auto;}
+.admin-modal-overlay.active{display:flex;}
+.admin-modal{background:#fff;width:100%;max-width:900px;max-height:85vh;overflow-y:auto;animation:mIn .3s ease;}
+.admin-header{background:var(–dark);padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;}
+.admin-header h2{font-family:‘Cormorant Garamond’,serif;font-size:1.6rem;font-weight:400;color:var(–gold);}
+.admin-header button{background:none;border:none;color:rgba(250,246,239,.6);font-size:22px;cursor:pointer;transition:color .2s;}
+.admin-header button:hover{color:var(–gold);}
+.admin-tabs{display:flex;border-bottom:1px solid var(–border);}
+.admin-tab{padding:1rem 1.5rem;font-family:‘Jost’,sans-serif;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;border-bottom:2px solid transparent;color:var(–muted);transition:all .3s;background:none;border-top:none;border-left:none;border-right:none;}
+.admin-tab.active{border-bottom-color:var(–gold);color:var(–gold);}
+.admin-content{padding:2rem;}
+.admin-section{display:none;}
+.admin-section.active{display:block;}
+.admin-form-group{margin-bottom:1.2rem;}
+.admin-form-group label{display:block;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(–muted);margin-bottom:.5rem;font-weight:600;}
+.admin-form-group input,.admin-form-group select,.admin-form-group textarea{width:100%;padding:11px 14px;border:1px solid var(–border);font-family:‘Jost’,sans-serif;font-size:13.5px;color:var(–text);outline:none;transition:border-color .3s;}
+.admin-form-group input:focus,.admin-form-group textarea:focus{border-color:var(–gold);}
+.admin-form-group textarea{min-height:80px;resize:vertical;}
+.admin-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.admin-btn{background:var(–dark);color:var(–gold);border:none;padding:12px 24px;font-family:‘Jost’,sans-serif;font-size:11.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.admin-btn:hover{background:var(–gold);color:var(–dark);}
+.admin-btn.danger{background:var(–terracotta);color:#fff;}
+.admin-btn.danger:hover{background:#8B1A1A;}
+.admin-products-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem;}
+.admin-prod-card{border:1px solid var(–border);padding:1rem;font-size:12.5px;}
+.admin-prod-card h4{font-family:‘Cormorant Garamond’,serif;font-size:1rem;margin-bottom:.4rem;}
+.admin-prod-card .admin-prod-actions{margin-top:.8rem;display:flex;gap:.5rem;}
+.admin-setting-row{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;border-bottom:1px solid var(–border);}
+.admin-setting-row label{font-size:13.5px;color:var(–text);}
+.admin-setting-row input{width:200px;}
+.admin-orders-list{margin-top:1rem;}
+.admin-order-row{border:1px solid var(–border);padding:1rem;margin-bottom:.8rem;display:flex;align-items:center;justify-content:space-between;}
+.admin-order-row .info{font-size:13px;color:var(–text);}
+.admin-order-row .info span{color:var(–muted);font-size:11.5px;display:block;}
+.status-badge{padding:3px 10px;font-size:10.5px;font-weight:600;letter-spacing:1px;text-transform:uppercase;}
+.s-pending{background:#FFF3CD;color:#856404;}
+.s-shipped{background:#D1ECF1;color:#0C5460;}
+.s-delivered{background:#D4EDDA;color:#155724;}
+
+/* LOGO DISPLAY in About / Logo section */
+.logo-display{display:flex;flex-direction:column;align-items:center;gap:2rem;}
+.logo-variants{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem;}
+.logo-var{border:1px solid var(–border);padding:1.5rem;text-align:center;}
+.logo-var p{font-size:11px;color:var(–muted);letter-spacing:1px;text-transform:uppercase;margin-top:.8rem;}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.products-grid,.categories-grid{grid-template-columns:repeat(2,1fr);}.forever-grid{grid-template-columns:repeat(2,1fr);}.footer-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:768px){nav{display:none;}.hero h1{font-size:3.2rem;}.hero-stats{display:none;}.maroc-grid{grid-template-columns:1fr;}.shipping-grid,.payment-grid{grid-template-columns:1fr;}.admin-products-list{grid-template-columns:1fr;}.admin-grid-2{grid-template-columns:1fr;}.cart-sidebar{width:100%;right:-100%;}.logo-variants{grid-template-columns:1fr 1fr;}}
+</style>
+
+</head>
+<body>
+
+<!-- ====== HEADER ====== -->
+
+<header>
+  <div class="header-top">
+    🌿 Livraison gratuite à Rabat &nbsp;|&nbsp; Gratuite partout au Maroc dès 500 DH &nbsp;|&nbsp; Paiement à la livraison disponible
+  </div>
+  <div class="header-main">
+    <!-- LOGO SVG -->
+    <div class="logo-svg-wrap" onclick="showPage('home')">
+      <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#E8C97A"/>
+            <stop offset="50%" style="stop-color:#C9A84C"/>
+            <stop offset="100%" style="stop-color:#A07830"/>
+          </linearGradient>
+        </defs>
+        <circle cx="300" cy="300" r="290" fill="#1A1208"/>
+        <circle cx="300" cy="300" r="278" fill="none" stroke="url(#hg)" stroke-width="1.5" opacity=".6"/>
+        <circle cx="300" cy="300" r="240" fill="none" stroke="url(#hg)" stroke-width=".6" opacity=".2"/>
+        <g transform="translate(300,115)"><path d="M0,-14 L3.5,-3.5 L14,0 L3.5,3.5 L0,14 L-3.5,3.5 L-14,0 L-3.5,-3.5 Z" fill="url(#hg)"/></g>
+        <g transform="translate(300,485)"><path d="M0,-14 L3.5,-3.5 L14,0 L3.5,3.5 L0,14 L-3.5,3.5 L-14,0 L-3.5,-3.5 Z" fill="url(#hg)"/></g>
+        <line x1="115" y1="287" x2="205" y2="287" stroke="url(#hg)" stroke-width=".8" opacity=".5"/>
+        <line x1="395" y1="287" x2="485" y2="287" stroke="url(#hg)" stroke-width=".8" opacity=".5"/>
+        <g opacity=".5"><ellipse cx="188" cy="238" rx="20" ry="8" fill="#4A5E3A" transform="rotate(-35,188,238)"/><ellipse cx="170" cy="258" rx="16" ry="6" fill="#4A5E3A" transform="rotate(-55,170,258)"/><path d="M198,220 Q180,255 178,292" stroke="#4A5E3A" stroke-width="1.5" fill="none"/><circle cx="172" cy="262" r="3.5" fill="#C9A84C" opacity=".7"/></g>
+        <g opacity=".5"><ellipse cx="412" cy="238" rx="20" ry="8" fill="#4A5E3A" transform="rotate(35,412,238)"/><ellipse cx="430" cy="258" rx="16" ry="6" fill="#4A5E3A" transform="rotate(55,430,258)"/><path d="M402,220 Q420,255 422,292" stroke="#4A5E3A" stroke-width="1.5" fill="none"/><circle cx="428" cy="262" r="3.5" fill="#C9A84C" opacity=".7"/></g>
+        <text x="300" y="295" font-family="Georgia,serif" font-size="82" font-weight="300" fill="url(#hg)" text-anchor="middle" letter-spacing="12">MERY</text>
+        <text x="300" y="368" font-family="Georgia,serif" font-size="82" font-weight="300" fill="#FAF6EF" text-anchor="middle" letter-spacing="16">BIO</text>
+        <line x1="208" y1="304" x2="392" y2="304" stroke="url(#hg)" stroke-width=".6" opacity=".45"/>
+        <text x="300" y="428" font-family="'Trebuchet MS',sans-serif" font-size="13" fill="#C9A84C" text-anchor="middle" letter-spacing="5" opacity=".75">BEAUTÉ NATURELLE</text>
+      </svg>
+      <div>
+        <div class="logo-text">MERY<span>BIO</span></div>
+        <div class="logo-sub">Cosmétiques Naturels · Maroc</div>
+      </div>
+    </div>
+
+```
+<nav>
+  <a onclick="showPage('home')">Accueil</a>
+  <a onclick="scrollTo_('products')">Produits</a>
+  <a onclick="scrollTo_('forever')">Forever</a>
+  <a onclick="scrollTo_('maroc')">Naturel Maroc</a>
+  <a onclick="scrollTo_('shipping')">Livraison</a>
+</nav>
+
+<div class="header-actions">
+  <div id="userInfoBar" class="user-info-bar">
+    <div class="user-avatar" id="userAvatar">M</div>
+    <span id="userName"></span>
+  </div>
+  <div class="user-menu">
+    <button class="icon-btn" title="Mon compte">👤</button>
+    <div class="user-dropdown" id="userDropdown">
+      <a onclick="openModal('loginModal')">Se connecter</a>
+      <a onclick="openModal('registerModal')">Créer un compte</a>
+    </div>
+  </div>
+  <button class="icon-btn" onclick="openCart()">🛍️<span class="cart-badge" id="cartBadge">0</span></button>
+</div>
+```
+
+  </div>
+</header>
+
+<!-- ====== HOME PAGE ====== -->
+
+<div id="page-home">
+
+<!-- HERO -->
+
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-logo-center">
+    <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="hg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#E8C97A"/><stop offset="100%" style="stop-color:#A07830"/></linearGradient></defs>
+      <circle cx="300" cy="300" r="290" fill="#1A1208"/>
+      <circle cx="300" cy="300" r="278" fill="none" stroke="url(#hg2)" stroke-width="1.5" opacity=".6"/>
+      <g transform="translate(300,115)"><path d="M0,-14 L3.5,-3.5 L14,0 L3.5,3.5 L0,14 L-3.5,3.5 L-14,0 L-3.5,-3.5 Z" fill="url(#hg2)"/></g>
+      <g transform="translate(300,485)"><path d="M0,-14 L3.5,-3.5 L14,0 L3.5,3.5 L0,14 L-3.5,3.5 L-14,0 L-3.5,-3.5 Z" fill="url(#hg2)"/></g>
+      <text x="300" y="295" font-family="Georgia,serif" font-size="82" font-weight="300" fill="url(#hg2)" text-anchor="middle" letter-spacing="12">MERY</text>
+      <text x="300" y="368" font-family="Georgia,serif" font-size="82" font-weight="300" fill="#FAF6EF" text-anchor="middle" letter-spacing="16">BIO</text>
+      <line x1="208" y1="304" x2="392" y2="304" stroke="url(#hg2)" stroke-width=".6" opacity=".45"/>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag">✦ Distributeur agréé Forever Living · Maroc</div>
+    <h1>La beauté<br><em>naturelle</em><br>du Maroc</h1>
+    <p>Forever Living authentique + soins naturels marocains. Argan, ghassoul, henné et aloe vera — l'excellence de la nature, livrée partout au Maroc.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="scrollTo_('products')">Explorer la boutique</button>
+      <button class="btn-outline" onclick="scrollTo_('forever')">Collection Forever</button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">150+</span><span class="stat-label">Produits</span></div>
+    <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Authentique</span></div>
+    <div class="stat"><span class="stat-num">5★</span><span class="stat-label">Certifié</span></div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+
+<section style="padding:70px 5%;background:var(--ivory);">
+  <div class="section-header">
+    <span class="section-tag">✦ Nos Collections</span>
+    <h2 class="section-title">Explorez nos <em>univers beauté</em></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="categories-grid">
+    <div class="category-card" onclick="filterProd('forever',null)">
+      <div class="category-card-bg cat-forever">🌿</div>
+      <div class="category-card-content"><h3>Forever Living</h3><span>Aloe Vera & Nutrition</span></div>
+    </div>
+    <div class="category-card" onclick="filterProd('argan',null)">
+      <div class="category-card-bg cat-argan">🫙</div>
+      <div class="category-card-content"><h3>Huile d'Argan</h3><span>Soin Marocain Authentique</span></div>
+    </div>
+    <div class="category-card" onclick="filterProd('bio',null)">
+      <div class="category-card-bg cat-bio">🌱</div>
+      <div class="category-card-content"><h3>Bio & Naturel</h3><span>Ingrédients purs</span></div>
+    </div>
+    <div class="category-card" onclick="filterProd('soins',null)">
+      <div class="category-card-bg cat-soins">💆</div>
+      <div class="category-card-content"><h3>Soins du Corps</h3><span>Rituel & Bien-être</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="products-section" id="products">
+  <div class="section-header">
+    <span class="section-tag">✦ Boutique</span>
+    <h2 class="section-title">Nos <em>produits vedettes</em></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterProd('all',this)">Tous</button>
+    <button class="filter-btn" onclick="filterProd('forever',this)">Forever Living</button>
+    <button class="filter-btn" onclick="filterProd('argan',this)">Huile d'Argan</button>
+    <button class="filter-btn" onclick="filterProd('bio',this)">Bio Marocain</button>
+    <button class="filter-btn" onclick="filterProd('soins',this)">Soins</button>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- FOREVER -->
+
+<section class="forever-section" id="forever">
+  <div class="section-header">
+    <span class="section-tag">✦ Distributeur Officiel</span>
+    <h2 class="section-title">Forever Living <em>au Maroc</em></h2>
+    <div class="section-divider"></div>
+    <p style="color:rgba(255,255,255,.58);max-width:580px;margin:0 auto;font-size:13.5px;line-height:1.7;">Produits Forever Living certifiés, 100% authentiques. Livrés directement chez vous partout au Maroc.</p>
+  </div>
+  <div class="forever-grid" id="foreverGrid"></div>
+</section>
+
+<!-- MAROC NATUREL -->
+
+<section class="maroc-section" id="maroc">
+  <div class="maroc-grid">
+    <div style="position:relative;">
+      <div class="maroc-main-img">🫙</div>
+      <div class="maroc-accent">🌿</div>
+    </div>
+    <div>
+      <span class="section-tag">✦ Trésor du Maroc</span>
+      <h2 class="section-title" style="text-align:left;">L'authenticité<br><em>marocaine</em></h2>
+      <div class="section-divider" style="margin:1.3rem 0;"></div>
+      <p style="font-size:13.5px;color:var(--muted);line-height:1.8;margin-bottom:1.3rem;">Le Maroc est une terre d'or pour les cosmétiques naturels. MERYBIO vous propose une gamme soigneusement sélectionnée de produits authentiques.</p>
+      <ul class="maroc-list">
+        <li>Huile d'Argan pure de Sous-Massa — pressée à froid</li>
+        <li>Ghassoul de la région de Moulouya — argile minérale purifiante</li>
+        <li>Henné naturel de Meknès — soin & couleur naturelle</li>
+        <li>Eau de rose de Kelaat M'Gouna — hydratante & apaisante</li>
+        <li>Savon Beldi noir traditionnel — exfoliant naturel</li>
+        <li>Huile de figue de barbarie — anti-âge ultra précieuse</li>
+      </ul>
+      <button class="btn-primary" style="margin-top:1.3rem;" onclick="filterProd('argan',null)">Découvrir la gamme</button>
+    </div>
+  </div>
+</section>
+
+<!-- SHIPPING -->
+
+<section class="shipping-section" id="shipping">
+  <div class="section-header">
+    <span class="section-tag">✦ Livraison & Retrait</span>
+    <h2 class="section-title">Livraison <em>rapide & sûre</em></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="shipping-grid">
+    <div class="shipping-card"><div class="shipping-icon">🏙️</div><h3>Rabat — Gratuite</h3><p>La livraison est <span class="sh">100% gratuite</span> pour toutes les commandes livrées à Rabat, quel que soit le montant.</p></div>
+    <div class="shipping-card"><div class="shipping-icon">🚚</div><h3>Tout le Maroc</h3><p>Livraison partout au Maroc à <span class="sh">20 DH</span> pour les commandes &lt; 500 DH. <span class="sh">Gratuite dès 500 DH</span> d'achat.</p></div>
+    <div class="shipping-card"><div class="shipping-icon">⏱️</div><h3>Délais</h3><p>Rabat &amp; Salé : <span class="sh">24-48h</span><br>Villes principales : <span class="sh">2-4 jours</span><br>Zones éloignées : <span class="sh">4-7 jours</span></p></div>
+  </div>
+</section>
+
+<!-- PAYMENT -->
+
+<section class="payment-section">
+  <div class="section-header">
+    <span class="section-tag">✦ Paiement Sécurisé</span>
+    <h2 class="section-title">Modes de <em>paiement</em></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="payment-grid">
+    <div class="payment-card">
+      <div class="payment-icon">🚪</div>
+      <h3>Paiement à la livraison</h3>
+      <p>Payez en espèces directement au livreur à la réception de votre commande. Sans risque, sans avance.</p>
+    </div>
+    <div class="payment-card">
+      <div class="payment-icon">🏦</div>
+      <h3>Virement Bancaire</h3>
+      <p>Effectuez un virement sur notre compte bancaire. Votre commande est préparée dès confirmation du virement.</p>
+      <div class="cih-badge">🏦 CIH BANK</div>
+      <p style="margin-top:.8rem;font-size:12px;color:var(--muted);">RIB et détails communiqués après validation de la commande.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+
+<div class="newsletter-section">
+  <h2>Restez Informée ✦</h2>
+  <p>Inscrivez-vous pour recevoir nos offres exclusives, nouveautés et conseils beauté naturelle.</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="Votre adresse e-mail...">
+    <button onclick="showToast('✦ Merci ! Vous êtes inscrit(e).')">S'inscrire</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">MERY<span>BIO</span></div>
+      <p class="footer-desc">Cosmétiques naturels marocains & produits Forever Living certifiés. La beauté pure, livrée partout au Maroc.</p>
+      <div class="footer-socials">
+        <a class="social-btn" title="Instagram">📸</a>
+        <a class="social-btn" title="Facebook">👥</a>
+        <a class="social-btn" title="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Boutique</h4><ul><li>Forever Living</li><li>Huile d'Argan</li><li>Bio Marocain</li><li>Soins du Corps</li><li>Nouveautés</li></ul></div>
+    <div class="footer-col"><h4>Service client</h4><ul><li onclick="openModal('loginModal')">Mon compte</li><li>Suivi de commande</li><li>Retours</li><li>FAQ</li><li>Contact</li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li>📍 Rabat, Maroc</li><li>📞 +212 6XX XXX XXX</li><li>✉️ contact@merybio.ma</li><li>⏰ Lun-Sam: 9h-19h</li><li>🏦 CIH Bank</li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2024 MERYBIO. Tous droits réservés. | Cosmétiques naturels & Forever Living Maroc</p></div>
+</footer>
+</div><!-- /page-home -->
+
+<!-- ====== CART ====== -->
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h2>Mon Panier 🛍️</h2>
+    <button class="modal-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter"></div>
+</div>
+
+<!-- ====== LOGIN ====== -->
+
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <div class="modal-header"><h2>Se connecter</h2><button class="modal-close" onclick="closeModal('loginModal')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>Adresse e-mail</label><input type="email" id="loginEmail" placeholder="exemple@email.com"></div>
+      <div class="form-group"><label>Mot de passe</label><input type="password" id="loginPwd" placeholder="••••••••"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-submit" onclick="handleLogin()">Se connecter</button>
+      <div class="modal-switch">Pas encore de compte ? <a onclick="switchModal('loginModal','registerModal')">Créer un compte</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== REGISTER ====== -->
+
+<div class="modal-overlay" id="registerModal">
+  <div class="modal">
+    <div class="modal-header"><h2>Créer un compte</h2><button class="modal-close" onclick="closeModal('registerModal')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label>Prénom</label><input type="text" id="regFN" placeholder="Votre prénom"></div>
+        <div class="form-group"><label>Nom</label><input type="text" id="regLN" placeholder="Votre nom"></div>
+      </div>
+      <div class="form-group"><label>E-mail</label><input type="email" id="regEM" placeholder="exemple@email.com"></div>
+      <div class="form-group"><label>Téléphone</label><input type="tel" id="regPH" placeholder="+212 6XX XXX XXX"></div>
+      <div class="form-group"><label>Ville</label>
+        <select id="regCT">
+          <option value="">Sélectionner votre ville</option>
+          <option value="rabat">Rabat</option><option value="sale">Salé</option><option value="casablanca">Casablanca</option>
+          <option value="marrakech">Marrakech</option><option value="fes">Fès</option><option value="tanger">Tanger</option>
+          <option value="agadir">Agadir</option><option value="meknes">Meknès</option><option value="oujda">Oujda</option>
+          <option value="autre">Autre ville</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Mot de passe</label><input type="password" id="regPW" placeholder="Minimum 6 caractères"></div>
+      <div class="form-group"><label>Confirmer</label><input type="password" id="regCF" placeholder="Répétez le mot de passe"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-submit" onclick="handleRegister()">Créer mon compte</button>
+      <div class="modal-switch">Déjà un compte ? <a onclick="switchModal('registerModal','loginModal')">Se connecter</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== CHECKOUT ====== -->
+
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal" style="max-width:640px;">
+    <div class="modal-header"><h2>Finaliser la commande</h2><button class="modal-close" onclick="closeModal('checkoutModal')">✕</button></div>
+    <div class="modal-body" id="checkoutBody"></div>
+  </div>
+</div>
+
+<!-- ====== ADMIN PANEL ====== -->
+
+<div class="admin-panel">
+  <button class="admin-toggle" onclick="openAdmin()">⚙️ Admin</button>
+</div>
+<div class="admin-modal-overlay" id="adminModal">
+  <div class="admin-modal">
+    <div class="admin-header">
+      <h2>✦ Panneau d'administration — MERYBIO</h2>
+      <button onclick="closeModal('adminModal')">✕</button>
+    </div>
+    <div id="adminLoginWrap">
+      <div style="padding:3rem 2rem;max-width:400px;margin:0 auto;">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;margin-bottom:1.5rem;color:var(--dark);">Accès administrateur</h3>
+        <div class="admin-form-group"><label>Mot de passe admin</label><input type="password" id="adminPwd" placeholder="Entrez le mot de passe"></div>
+        <button class="admin-btn" onclick="checkAdmin()" style="width:100%;margin-top:.5rem;">Accéder →</button>
+        <p style="font-size:12px;color:var(--muted);margin-top:1rem;text-align:center;">Mot de passe par défaut : <strong>merybio2024</strong></p>
+      </div>
+    </div>
+    <div id="adminDashboard" style="display:none;">
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="adminTab(this,'tabProducts')">Produits</button>
+        <button class="admin-tab" onclick="adminTab(this,'tabOrders')">Commandes</button>
+        <button class="admin-tab" onclick="adminTab(this,'tabSettings')">Paramètres</button>
+        <button class="admin-tab" onclick="adminTab(this,'tabLogo')">Logo</button>
+      </div>
+      <div class="admin-content">
+        <!-- PRODUITS -->
+        <div class="admin-section active" id="tabProducts">
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;margin-bottom:1.5rem;">Ajouter / Modifier un produit</h3>
+          <div class="admin-grid-2">
+            <div class="admin-form-group"><label>Nom du produit</label><input type="text" id="apName" placeholder="Ex: Aloe Vera Gel"></div>
+            <div class="admin-form-group"><label>Marque</label><input type="text" id="apBrand" placeholder="Forever Living / MERYBIO"></div>
+          </div>
+          <div class="admin-grid-2">
+            <div class="admin-form-group"><label>Catégorie</label>
+              <select id="apCat"><option value="forever">Forever Living</option><option value="argan">Huile d'Argan</option><option value="bio">Bio Marocain</option><option value="soins">Soins</option></select>
+            </div>
+            <div class="admin-form-group"><label>Badge</label>
+              <select id="apBadge"><option value="forever">Forever</option><option value="bio">Bio</option><option value="new">Nouveau</option><option value="promo">Promo</option></select>
+            </div>
+          </div>
+          <div class="admin-grid-2">
+            <div class="admin-form-group"><label>Prix (DH)</label><input type="number" id="apPrice" placeholder="250"></div>
+            <div class="admin-form-group"><label>Ancien prix (optionnel)</label><input type="number" id="apOld" placeholder="300"></div>
+          </div>
+          <div class="admin-grid-2">
+            <div class="admin-form-group"><label>Emoji</label><input type="text" id="apEmoji" placeholder="🌿"></div>
+            <div class="admin-form-group"><label>URL image (optionnel)</label><input type="text" id="apImg" placeholder="https://..."></div>
+          </div>
+          <div class="admin-form-group"><label>Description</label><textarea id="apDesc" placeholder="Description du produit..."></textarea></div>
+          <button class="admin-btn" onclick="adminAddProduct()">+ Ajouter le produit</button>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;margin:2rem 0 1rem;">Produits existants</h3>
+          <div class="admin-products-list" id="adminProductsList"></div>
+        </div>
+        <!-- COMMANDES -->
+        <div class="admin-section" id="tabOrders">
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;margin-bottom:1.5rem;">Commandes reçues</h3>
+          <div class="admin-orders-list" id="adminOrdersList"></div>
+        </div>
+        <!-- PARAMÈTRES -->
+        <div class="admin-section" id="tabSettings">
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;margin-bottom:1.5rem;">Paramètres du site</h3>
+          <div class="admin-setting-row"><label>Nom de la boutique</label><input type="text" id="sName" value="MERYBIO"></div>
+          <div class="admin-setting-row"><label>Téléphone WhatsApp</label><input type="text" id="sPhone" value="+212 6XX XXX XXX"></div>
+          <div class="admin-setting-row"><label>Email contact</label><input type="text" id="sEmail" value="contact@merybio.ma"></div>
+          <div class="admin-setting-row"><label>RIB CIH Bank</label><input type="text" id="sRib" placeholder="Ex: 230 810 0000000000000 00"></div>
+          <div class="admin-setting-row"><label>Seuil livraison gratuite (DH)</label><input type="number" id="sThreshold" value="500"></div>
+          <div class="admin-setting-row"><label>Frais livraison hors Rabat (DH)</label><input type="number" id="sShip" value="20"></div>
+          <div class="admin-setting-row"><label>Mot de passe admin</label><input type="password" id="sAdminPwd" placeholder="Nouveau mot de passe"></div>
+          <div style="margin-top:1.5rem;"><button class="admin-btn" onclick="saveSettings()">💾 Enregistrer les paramètres</button></div>
+        </div>
+        <!-- LOGO -->
+        <div class="admin-section" id="tabLogo">
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;margin-bottom:1.5rem;">Votre logo MERYBIO</h3>
+          <p style="font-size:13.5px;color:var(--muted);margin-bottom:2rem;line-height:1.7;">Votre logo est disponible en 3 variantes pour différents usages (packaging, web, impression).</p>
+          <div class="logo-variants">
+            <div class="logo-var" id="lv1"><p>Version Complète (packaging)</p></div>
+            <div class="logo-var" id="lv2" style="background:var(--dark);"><p style="color:rgba(250,246,239,.6);">Version Fond Clair</p></div>
+            <div class="logo-var" id="lv3" style="background:#fff;"><p>Version Minimale</p></div>
+          </div>
+          <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;">
+            <button class="admin-btn" onclick="downloadLogo('dark')">⬇ Télécharger (fond sombre)</button>
+            <button class="admin-btn" onclick="downloadLogo('light')">⬇ Télécharger (fond clair)</button>
+            <button class="admin-btn" onclick="downloadLogo('mini')">⬇ Télécharger (icône)</button>
+          </div>
+          <div style="margin-top:1.5rem;padding:1.5rem;background:var(--ivory);border:1px solid var(--border);">
+            <h4 style="font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem;">Instructions pour le packaging</h4>
+            <ul style="font-size:13px;color:var(--text);line-height:2;padding-left:1.2rem;">
+              <li>Format SVG : vectoriel, taille illimitée (idéal imprimeur)</li>
+              <li>Couleurs : Or #C9A84C / Fond sombre #1A1208 / Texte clair #FAF6EF</li>
+              <li>Police logo : Georgia / Times New Roman (serif élégant)</li>
+              <li>Minimum : 2 cm × 2 cm pour rester lisible</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============ SETTINGS ============
+let SETTINGS = JSON.parse(localStorage.getItem('mbSettings') || 'null') || {
+  name:'MERYBIO', phone:'+212 6XX XXX XXX', email:'contact@merybio.ma',
+  rib:'', threshold:500, ship:20, adminPwd:'merybio2024'
+};
+
+// ============ PRODUCTS DATA ============
+const BASE_PRODUCTS = [
+  // FOREVER LIVING — images officielles Forever
+  {id:1,name:"Forever Aloe Vera Gel",brand:"Forever Living",cat:"forever",price:295,emoji:"🌿",img:"https://www.foreverliving.com/media/catalog/product/cache/e4c4c9dc065d4c96d09da5f4a4ca5c6b/0/0/0015-usa_2.jpg",desc:"Jus d'aloe vera pur à 99,7% — santé digestive & immunité",badge:"forever",stars:5},
+  {id:2,name:"Forever Aloe Propolis Crème",brand:"Forever Living",cat:"forever",price:220,emoji:"🫙",img:"https://www.foreverliving.com/media/catalog/product/cache/e4c4c9dc065d4c96d09da5f4a4ca5c6b/0/0/0051-usa_2.jpg",desc:"Crème hydratante à l'aloé vera et propolis de ruche",badge:"forever",stars:5},
+  {id:3,name:"Forever Aloe Sunscreen",brand:"Forever Living",cat:"forever",price:185,emoji:"☀️",img:"https://www.foreverliving.com/media/catalog/product/cache/e4c4c9dc065d4c96d09da5f4a4ca5c6b/0/0/0053-usa_2.jpg",desc:"Crème solaire SPF 30 enrichie à l'aloe vera",badge:"forever",stars:4},
+  {id:4,name:"Forever Aloe-Jojoba Hair Conditioner",brand:"Forever Living",cat:"forever",price:160,emoji:"💆",img:"https://www.foreverliving.com/media/catalog/product/cache/e4c4c9dc065d4c96d09da5f4a4ca5c6b/0/0/0028-usa_2.jpg",desc:"Après-shampooing professionnel à l'aloe & jojoba",badge:"forever",stars:4},
+  {id:5,name:"Forever Aloe Lips",brand:"Forever Living",cat:"forever",price:95,emoji:"💋",img:"https://www.foreverliving.com/media/catalog/product/cache/e4c4c9dc065d4c96d09da5f4a4ca5c6b/0/0/0057-usa_2.jpg",desc:"Soin lèvres protecteur SPF 15 à l'aloe vera",badge:"forever",stars:5},
+  {id:6,name:"Forever Recovering Night Cream",brand:"Forever Living",cat:"forever",price:310,emoji:"🌙",img:"https://www.foreverliving.com/media/catalog/product/cache/e4c4c9dc065d4c96d09da5f4a4ca5c6b/0/0/0063-usa_2.jpg",desc:"Crème nuit régénérante anti-âge à l'aloe & vitamines",badge:"forever",stars:5},
+  {id:7,name:"Forever Active HA",brand:"Forever Living",cat:"forever",price:395,emoji:"💧",img:"https://www.foreverliving.com/media/catalog/product/cache/e4c4c9dc065d4c96d09da5f4a4ca5c6b/0/0/0356-usa_2.jpg",desc:"Acide hyaluronique — articulations & hydratation peau",badge:"forever",stars:4},
+  {id:8,name:"Forever Bee Honey",brand:"Forever Living",cat:"forever",price:140,emoji:"🍯",img:"https://www.foreverliving.com/media/catalog/product/cache/e4c4c9dc065d4c96d09da5f4a4ca5c6b/0/0/0022-usa_2.jpg",desc:"Miel pur de qualité supérieure certifié Forever",badge:"forever",stars:5},
+  // ARGAN
+  {id:9,name:"Huile d'Argan Pure Bio",brand:"MERYBIO",cat:"argan",price:180,emoji:"🫙",desc:"Pressée à froid, 100% pure — visage, cheveux & corps",badge:"bio",stars:5},
+  {id:10,name:"Crème Argan & Rose",brand:"MERYBIO",cat:"argan",price:130,emoji:"🌹",desc:"Hydratation profonde à l'argan et eau de rose",badge:"bio",stars:4},
+  {id:11,name:"Masque Argan Ghassoul",brand:"MERYBIO",cat:"argan",price:95,emoji:"💆",desc:"Masque purifiant pour cheveux et visage",badge:"bio",stars:5},
+  {id:12,name:"Huile de Figue de Barbarie",brand:"MERYBIO",cat:"argan",price:350,emoji:"🌵",desc:"Anti-âge ultra précieuse — 1 kg de figues pour 1 ml",badge:"new",stars:5,oldPrice:420},
+  // BIO
+  {id:13,name:"Savon Beldi Noir",brand:"MERYBIO",cat:"bio",price:65,emoji:"🧼",desc:"Savon naturel exfoliant au figue de barbarie",badge:"bio",stars:5},
+  {id:14,name:"Ghassoul en Poudre",brand:"MERYBIO",cat:"bio",price:75,emoji:"🪨",desc:"Argile de Moulouya — soin cheveux & visage",badge:"bio",stars:4},
+  {id:15,name:"Eau de Rose Naturelle",brand:"MERYBIO",cat:"bio",price:85,emoji:"🌸",desc:"Eau florale 100% naturelle de Kelaat M'Gouna",badge:"bio",stars:5},
+  {id:16,name:"Henné Naturel Pur",brand:"MERYBIO",cat:"bio",price:55,emoji:"🌿",desc:"Henné de Meknès — soin et couleur naturelle",badge:"bio",stars:4},
+  // SOINS
+  {id:17,name:"Huile de Massage Relaxante",brand:"MERYBIO",cat:"soins",price:110,emoji:"💆",desc:"Mélange d'huiles essentielles du Maroc",badge:"bio",stars:5},
+  {id:18,name:"Beurre de Karité Bio",brand:"MERYBIO",cat:"soins",price:95,emoji:"🧴",desc:"Karité pur non raffiné — peau douce & nourrie",badge:"bio",stars:4},
+  {id:19,name:"Gommage Corps au Sucre",brand:"MERYBIO",cat:"soins",price:120,emoji:"✨",desc:"Gommage naturel au sucre, argan et miel",badge:"new",stars:5},
+  {id:20,name:"Masque Visage à l'Aloé",brand:"MERYBIO",cat:"soins",price:100,emoji:"🌱",desc:"Masque purifiant à l'aloe vera & argile verte",badge:"promo",stars:4,oldPrice:130},
+];
+
+let PRODUCTS = JSON.parse(localStorage.getItem('mbProducts') || 'null') || [...BASE_PRODUCTS];
+let ORDERS = JSON.parse(localStorage.getItem('mbOrders') || '[]');
+let cart = JSON.parse(localStorage.getItem('mbCart') || '[]');
+let user = JSON.parse(localStorage.getItem('mbUser') || 'null');
+let users = JSON.parse(localStorage.getItem('mbUsers') || '[]');
+
+// ============ RENDER PRODUCTS ============
+function renderProducts(filter){
+  const g = document.getElementById('productsGrid');
+  const list = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p=>p.cat===filter);
+  g.innerHTML = list.map(p=>`
+    <div class="product-card">
+      <div class="product-img">
+        ${p.badge?`<span class="product-badge badge-${p.badge}">${p.badge==='forever'?'Forever':p.badge==='bio'?'Bio':p.badge==='new'?'Nouveau':'Promo'}</span>`:''}
+        ${p.img?`<img src="${p.img}" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="emoji-fallback" style="display:none">${p.emoji}</div>`:`<div class="emoji-fallback">${p.emoji}</div>`}
+        <div class="product-actions"><button class="product-action-btn" onclick="addToCart(${p.id})">🛒</button></div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">${p.brand}</div>
+        <div class="stars">${'★'.repeat(p.stars)}${'☆'.repeat(5-p.stars)}</div>
+        <h3 class="product-name">${p.name}</h3>
+        <p class="product-desc">${p.desc}</p>
+        <div class="product-footer">
+          <div class="product-price">${p.oldPrice?`<span class="old-price">${p.oldPrice} DH</span>`:''} ${p.price} DH</div>
+          <button class="add-cart-btn" onclick="addToCart(${p.id})">+ Panier</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function renderForever(){
+  const forever = PRODUCTS.filter(p=>p.cat==='forever').slice(0,6);
+  document.getElementById('foreverGrid').innerHTML = forever.map(p=>`
+    <div class="forever-card">
+      ${p.img?`<img class="forever-card-img" src="${p.img}" alt="${p.name}" onerror="this.style.display='none'">`:''}
+      <h3>${p.name}</h3>
+      <p>${p.desc}</p>
+      <div class="forever-price">${p.price} DH</div>
+      <button class="forever-add-btn" onclick="addToCart(${p.id})">+ Ajouter au panier</button>
+    </div>`).join('');
+}
+
+function filterProd(filter, btn){
+  renderProducts(filter);
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  scrollTo_('products');
+}
+
+// ============ CART ============
+function addToCart(id){
+  if(!user){showToast('⚠️ Connectez-vous pour acheter');setTimeout(()=>openModal('loginModal'),700);return;}
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p) return;
+  const ex = cart.find(i=>i.id===id);
+  if(ex) ex.qty++;
+  else cart.push({...p,qty:1});
+  saveCart();updateCart();showToast(`✦ ${p.name} ajouté`);
+}
+
+function removeFromCart(id){cart=cart.filter(i=>i.id!==id);saveCart();updateCart();renderCart();}
+function updateQty(id,d){const i=cart.find(x=>x.id===id);if(!i)return;i.qty+=d;if(i.qty<=0){removeFromCart(id);return;}saveCart();updateCart();renderCart();}
+function saveCart(){localStorage.setItem('mbCart',JSON.stringify(cart));}
+function updateCart(){
+  document.getElementById('cartBadge').textContent=cart.reduce((s,i)=>s+i.qty,0);
+  renderCart();
+}
+
+function renderCart(){
+  const el=document.getElementById('cartItems'), fe=document.getElementById('cartFooter');
+  if(!cart.length){el.innerHTML='<div class="cart-empty"><div class="cart-empty-icon">🛍️</div><p>Votre panier est vide</p></div>';fe.innerHTML='';return;}
+  el.innerHTML=cart.map(i=>`
+    <div class="cart-item">
+      <div class="cart-item-img">${i.img?`<img src="${i.img}" alt="${i.name}" onerror="this.outerHTML='<div class=e>${i.emoji}</div>'">`:`<div class="e">${i.emoji}</div>`}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-brand">${i.brand}</div>
+        <div class="cart-item-name">${i.name}</div>
+        <div class="cart-item-controls">
+          <button class="qty-btn" onclick="updateQty(${i.id},-1)">−</button>
+          <span class="qty-value">${i.qty}</span>
+          <button class="qty-btn" onclick="updateQty(${i.id},1)">+</button>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;">
+        <button class="cart-remove" onclick="removeFromCart(${i.id})">✕</button>
+        <div class="cart-item-price">${i.price*i.qty} DH</div>
+      </div>
+    </div>`).join('');
+  const sub=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const isRabat=['rabat','sale'].includes(user?.city||'');
+  const ship=isRabat?0:(sub>=SETTINGS.threshold?0:SETTINGS.ship);
+  const total=sub+ship;
+  fe.innerHTML=`
+    <div class="cart-line"><span>Sous-total</span><span>${sub} DH</span></div>
+    <div class="cart-line"><span>Livraison</span><span style="color:${ship===0?'var(--moss)':'inherit'}">${ship===0?'🎉 Gratuite':ship+' DH'}</span></div>
+    ${ship>0?`<div style="font-size:11px;color:var(--muted);text-align:right;">Gratuite dès ${SETTINGS.threshold} DH</div>`:''}
+    <div class="cart-line total"><span>Total</span><span>${total} DH</span></div>
+    <button class="cart-checkout-btn" onclick="openCheckout()">Passer commande →</button>`;
+}
+
+function openCart(){document.getElementById('cartSidebar').classList.add('open');document.getElementById('cartOverlay').classList.add('active');renderCart();}
+function closeCart(){document.getElementById('cartSidebar').classList.remove('open');document.getElementById('cartOverlay').classList.remove('active');}
+
+// ============ AUTH ============
+function handleLogin(){
+  const em=document.getElementById('loginEmail').value.trim();
+  const pw=document.getElementById('loginPwd').value;
+  if(!em||!pw){showToast('⚠️ Remplissez tous les champs');return;}
+  const u=users.find(x=>x.email===em&&x.pwd===pw);
+  if(!u){showToast('❌ Email ou mot de passe incorrect');return;}
+  user=u;localStorage.setItem('mbUser',JSON.stringify(u));
+  closeModal('loginModal');updateUserUI();showToast(`✦ Bienvenue, ${u.fn} !`);
+}
+
+function handleRegister(){
+  const fn=document.getElementById('regFN').value.trim(),ln=document.getElementById('regLN').value.trim();
+  const em=document.getElementById('regEM').value.trim(),ph=document.getElementById('regPH').value.trim();
+  const ct=document.getElementById('regCT').value,pw=document.getElementById('regPW').value;
+  const cf=document.getElementById('regCF').value;
+  if(!fn||!ln||!em||!ph||!ct||!pw){showToast('⚠️ Remplissez tous les champs');return;}
+  if(pw.length<6){showToast('⚠️ Mot de passe min. 6 caractères');return;}
+  if(pw!==cf){showToast('❌ Mots de passe différents');return;}
+  if(users.find(u=>u.email===em)){showToast('❌ Email déjà utilisé');return;}
+  const nu={fn,ln,email:em,phone:ph,city:ct,pwd:pw};
+  users.push(nu);localStorage.setItem('mbUsers',JSON.stringify(users));
+  user=nu;localStorage.setItem('mbUser',JSON.stringify(nu));
+  closeModal('registerModal');updateUserUI();showToast(`✦ Bienvenue, ${fn} !`);
+}
+
+function logout(){user=null;localStorage.removeItem('mbUser');cart=[];saveCart();updateCart();updateUserUI();showToast('✦ Vous êtes déconnecté(e)');}
+
+function updateUserUI(){
+  const bar=document.getElementById('userInfoBar'),dd=document.getElementById('userDropdown');
+  if(user){
+    bar.classList.add('visible');
+    document.getElementById('userAvatar').textContent=user.fn.charAt(0).toUpperCase();
+    document.getElementById('userName').textContent=user.fn;
+    dd.innerHTML=`<a style="pointer-events:none;color:var(--gold);font-weight:600;">${user.fn} ${user.ln}</a><a>Mes commandes</a><a onclick="logout()">Se déconnecter</a>`;
+  } else {
+    bar.classList.remove('visible');
+    dd.innerHTML=`<a onclick="openModal('loginModal')">Se connecter</a><a onclick="openModal('registerModal')">Créer un compte</a>`;
+  }
+}
+
+// ============ CHECKOUT ============
+function openCheckout(){
+  if(!user){showToast('⚠️ Connectez-vous');openModal('loginModal');return;}
+  if(!cart.length){showToast('⚠️ Panier vide');return;}
+  const sub=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const isRabat=['rabat','sale'].includes(user.city||'');
+  const ship=isRabat?0:(sub>=SETTINGS.threshold?0:SETTINGS.ship);
+  const total=sub+ship;
+  document.getElementById('checkoutBody').innerHTML=`
+    <div style="margin-bottom:1.5rem;">
+      <div class="checkout-stitle">Récapitulatif</div>
+      ${cart.map(i=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:13.5px;"><span>${i.name} × ${i.qty}</span><span>${i.price*i.qty} DH</span></div>`).join('')}
+      <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:13px;color:var(--muted)"><span>Livraison</span><span>${ship===0?'🎉 Gratuite':ship+' DH'}</span></div>
+      <div style="display:flex;justify-content:space-between;padding:9px 0;font-size:1.3rem;font-family:'Cormorant Garamond',serif;border-top:1px solid var(--border);"><span>Total</span><span>${total} DH</span></div>
+    </div>
+    <div style="margin-bottom:1.5rem;">
+      <div class="checkout-stitle">Adresse de livraison</div>
+      <div class="form-group"><label>Adresse complète</label><input type="text" id="coAddr" placeholder="Rue, Quartier, Ville"></div>
+    </div>
+    <div style="margin-bottom:1.5rem;">
+      <div class="checkout-stitle">Mode de paiement</div>
+      <div class="pay-option sel" onclick="selPay(this,'livraison')">
+        <input type="radio" name="pay" value="livraison" checked>
+        <div class="pay-option-info"><h4>💵 Paiement à la livraison</h4><p>Payez en espèces à la réception</p></div>
+      </div>
+      <div class="pay-option" onclick="selPay(this,'virement')">
+        <input type="radio" name="pay" value="virement">
+        <div class="pay-option-info"><h4>🏦 Virement CIH Bank</h4><p>${SETTINGS.rib?'RIB : '+SETTINGS.rib:'RIB communiqué après confirmation'}</p></div>
+      </div>
+    </div>
+    <button class="modal-submit" onclick="confirmOrder()">✦ Confirmer la commande</button>`;
+  closeCart();openModal('checkoutModal');
+}
+
+function selPay(el,v){
+  document.querySelectorAll('.pay-option').forEach(o=>{o.classList.remove('sel');o.querySelector('input').checked=false;});
+  el.classList.add('sel');el.querySelector('input').checked=true;
+}
+
+function confirmOrder(){
+  const addr=document.getElementById('coAddr').value.trim();
+  if(!addr){showToast('⚠️ Renseignez votre adresse');return;}
+  const pay=document.querySelector('.pay-option.sel input').value;
+  const sub=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const isRabat=['rabat','sale'].includes(user.city||'');
+  const ship=isRabat?0:(sub>=SETTINGS.threshold?0:SETTINGS.ship);
+  const order={id:'CMD-'+Date.now(),client:`${user.fn} ${user.ln}`,phone:user.phone,city:user.city,addr,pay,items:[...cart],total:sub+ship,date:new Date().toLocaleDateString('fr-FR'),status:'pending'};
+  ORDERS.push(order);localStorage.setItem('mbOrders',JSON.stringify(ORDERS));
+  cart=[];saveCart();updateCart();closeModal('checkoutModal');
+  setTimeout(()=>showToast(`✦ Commande #${order.id} confirmée !`),300);
+}
+
+// ============ MODALS ============
+function openModal(id){document.getElementById(id).classList.add('active');}
+function closeModal(id){document.getElementById(id).classList.remove('active');}
+function switchModal(from,to){closeModal(from);openModal(to);}
+document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',function(e){if(e.target===this)this.classList.remove('active');}));
+
+// ============ ADMIN ============
+let adminPwdUsed = '';
+function openAdmin(){openModal('adminModal');}
+function checkAdmin(){
+  const v=document.getElementById('adminPwd').value;
+  if(v===SETTINGS.adminPwd){
+    document.getElementById('adminLoginWrap').style.display='none';
+    document.getElementById('adminDashboard').style.display='block';
+    renderAdminProducts();renderAdminOrders();renderAdminLogos();
+  } else showToast('❌ Mot de passe incorrect');
+}
+
+function adminTab(btn,tabId){
+  document.querySelectorAll('.admin-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active'));
+  btn.classList.add('active');document.getElementById(tabId).classList.add('active');
+}
+
+function adminAddProduct(){
+  const name=document.getElementById('apName').value.trim();
+  const brand=document.getElementById('apBrand').value.trim();
+  if(!name||!brand){showToast('⚠️ Nom et marque requis');return;}
+  const np={id:Date.now(),name,brand,cat:document.getElementById('apCat').value,
+    price:parseInt(document.getElementById('apPrice').value)||0,
+    oldPrice:parseInt(document.getElementById('apOld').value)||null,
+    emoji:document.getElementById('apEmoji').value||'🌿',
+    img:document.getElementById('apImg').value||null,
+    desc:document.getElementById('apDesc').value||'',
+    badge:document.getElementById('apBadge').value,stars:5};
+  PRODUCTS.push(np);localStorage.setItem('mbProducts',JSON.stringify(PRODUCTS));
+  renderAdminProducts();renderProducts('all');renderForever();
+  ['apName','apBrand','apPrice','apOld','apEmoji','apImg','apDesc'].forEach(id=>document.getElementById(id).value='');
+  showToast('✦ Produit ajouté !');
+}
+
+function deleteProduct(id){
+  if(!confirm('Supprimer ce produit ?')) return;
+  PRODUCTS=PRODUCTS.filter(p=>p.id!==id);
+  localStorage.setItem('mbProducts',JSON.stringify(PRODUCTS));
+  renderAdminProducts();renderProducts('all');renderForever();
+  showToast('Produit supprimé');
+}
+
+function renderAdminProducts(){
+  document.getElementById('adminProductsList').innerHTML=PRODUCTS.map(p=>`
+    <div class="admin-prod-card">
+      <h4>${p.name}</h4>
+      <div style="font-size:12px;color:var(--muted)">${p.brand} · ${p.price} DH</div>
+      <div class="admin-prod-actions">
+        <button class="admin-btn danger" style="padding:6px 12px;font-size:10px;" onclick="deleteProduct(${p.id})">✕ Supprimer</button>
+      </div>
+    </div>`).join('');
+}
+
+function renderAdminOrders(){
+  const el=document.getElementById('adminOrdersList');
+  if(!ORDERS.length){el.innerHTML='<p style="color:var(--muted);font-size:13.5px;">Aucune commande pour le moment.</p>';return;}
+  el.innerHTML=ORDERS.map(o=>`
+    <div class="admin-order-row">
+      <div class="info">
+        <strong>${o.id}</strong> — ${o.client}<span>${o.date} · ${o.city} · ${o.total} DH · ${o.pay==='virement'?'🏦 CIH Bank':'💵 Livraison'}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:.8rem;">
+        <span class="status-badge ${o.status==='pending'?'s-pending':o.status==='shipped'?'s-shipped':'s-delivered'}">${o.status==='pending'?'En attente':o.status==='shipped'?'Expédiée':'Livrée'}</span>
+        <select onchange="updateOrderStatus('${o.id}',this.value)" style="padding:4px;font-size:12px;border:1px solid var(--border);">
+          <option value="pending" ${o.status==='pending'?'selected':''}>En attente</option>
+          <option value="shipped" ${o.status==='shipped'?'selected':''}>Expédiée</option>
+          <option value="delivered" ${o.status==='delivered'?'selected':''}>Livrée</option>
+        </select>
+      </div>
+    </div>`).join('');
+}
+
+function updateOrderStatus(id,status){
+  const o=ORDERS.find(x=>x.id===id);if(o){o.status=status;localStorage.setItem('mbOrders',JSON.stringify(ORDERS));renderAdminOrders();showToast('Statut mis à jour');}}
+
+function saveSettings(){
+  SETTINGS.name=document.getElementById('sName').value;
+  SETTINGS.phone=document.getElementById('sPhone').value;
+  SETTINGS.email=document.getElementById('sEmail').value;
+  SETTINGS.rib=document.getElementById('sRib').value;
+  SETTINGS.threshold=parseInt(document.getElementById('sThreshold').value)||500;
+  SETTINGS.ship=parseInt(document.getElementById('sShip').value)||20;
+  const np=document.getElementById('sAdminPwd').value;
+  if(np) SETTINGS.adminPwd=np;
+  localStorage.setItem('mbSettings',JSON.stringify(SETTINGS));
+  showToast('✦ Paramètres enregistrés !');
+}
+
+function renderAdminLogos(){
+  const svgFull=`<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" width="160" height="160"><defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#E8C97A"/><stop offset="50%" style="stop-color:#C9A84C"/><stop offset="100%" style="stop-color:#A07830"/></linearGradient></defs><circle cx="300" cy="300" r="290" fill="#1A1208"/><circle cx="300" cy="300" r="278" fill="none" stroke="url(#lg1)" stroke-width="1.5" opacity=".65"/><circle cx="300" cy="300" r="240" fill="none" stroke="url(#lg1)" stroke-width=".7" opacity=".25"/><g transform="translate(300,112)"><path d="M0,-16 L4,-4 L16,0 L4,4 L0,16 L-4,4 L-16,0 L-4,-4 Z" fill="url(#lg1)"/></g><g transform="translate(300,488)"><path d="M0,-16 L4,-4 L16,0 L4,4 L0,16 L-4,4 L-16,0 L-4,-4 Z" fill="url(#lg1)"/></g><line x1="110" y1="287" x2="205" y2="287" stroke="url(#lg1)" stroke-width=".8" opacity=".5"/><line x1="395" y1="287" x2="490" y2="287" stroke="url(#lg1)" stroke-width=".8" opacity=".5"/><g opacity=".55"><ellipse cx="185" cy="235" rx="22" ry="9" fill="#4A5E3A" transform="rotate(-35,185,235)"/><ellipse cx="165" cy="256" rx="17" ry="7" fill="#4A5E3A" transform="rotate(-55,165,256)"/><path d="M195,218 Q178,255 176,292" stroke="#4A5E3A" stroke-width="1.5" fill="none"/><circle cx="168" cy="260" r="4" fill="#C9A84C" opacity=".65"/></g><g opacity=".55"><ellipse cx="415" cy="235" rx="22" ry="9" fill="#4A5E3A" transform="rotate(35,415,235)"/><ellipse cx="435" cy="256" rx="17" ry="7" fill="#4A5E3A" transform="rotate(55,435,256)"/><path d="M405,218 Q422,255 424,292" stroke="#4A5E3A" stroke-width="1.5" fill="none"/><circle cx="432" cy="260" r="4" fill="#C9A84C" opacity=".65"/></g><text x="300" y="292" font-family="Georgia,serif" font-size="80" font-weight="300" fill="url(#lg1)" text-anchor="middle" letter-spacing="13">MERY</text><text x="300" y="368" font-family="Georgia,serif" font-size="80" font-weight="300" fill="#FAF6EF" text-anchor="middle" letter-spacing="17">BIO</text><line x1="207" y1="302" x2="393" y2="302" stroke="url(#lg1)" stroke-width=".6" opacity=".45"/><text x="300" y="425" font-family="Trebuchet MS,sans-serif" font-size="13" fill="#C9A84C" text-anchor="middle" letter-spacing="5" opacity=".8">BEAUTÉ NATURELLE</text></svg>`;
+
+  const svgLight=`<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" width="140" height="140"><defs><linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#B8922A"/><stop offset="100%" style="stop-color:#8B6820"/></linearGradient></defs><circle cx="300" cy="300" r="290" fill="#FAF6EF"/><circle cx="300" cy="300" r="278" fill="none" stroke="url(#lg2)" stroke-width="1.5" opacity=".5"/><g transform="translate(300,112)"><path d="M0,-14 L3.5,-3.5 L14,0 L3.5,3.5 L0,14 L-3.5,3.5 L-14,0 L-3.5,-3.5 Z" fill="url(#lg2)"/></g><g transform="translate(300,488)"><path d="M0,-14 L3.5,-3.5 L14,0 L3.5,3.5 L0,14 L-3.5,3.5 L-14,0 L-3.5,-3.5 Z" fill="url(#lg2)"/></g><text x="300" y="292" font-family="Georgia,serif" font-size="80" font-weight="300" fill="url(#lg2)" text-anchor="middle" letter-spacing="13">MERY</text><text x="300" y="368" font-family="Georgia,serif" font-size="80" font-weight="300" fill="#1A1208" text-anchor="middle" letter-spacing="17">BIO</text><line x1="207" y1="302" x2="393" y2="302" stroke="url(#lg2)" stroke-width=".6" opacity=".4"/></svg>`;
+
+  const svgMini=`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="100" height="100"><defs><linearGradient id="lg3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#E8C97A"/><stop offset="100%" style="stop-color:#A07830"/></linearGradient></defs><circle cx="100" cy="100" r="96" fill="#1A1208"/><circle cx="100" cy="100" r="90" fill="none" stroke="url(#lg3)" stroke-width="1.5" opacity=".6"/><text x="100" y="93" font-family="Georgia,serif" font-size="28" font-weight="300" fill="url(#lg3)" text-anchor="middle" letter-spacing="4">MERY</text><line x1="36" y1="100" x2="164" y2="100" stroke="url(#lg3)" stroke-width=".7" opacity=".4"/><text x="100" y="125" font-family="Georgia,serif" font-size="28" font-weight="300" fill="#FAF6EF" text-anchor="middle" letter-spacing="5">BIO</text></svg>`;
+
+  document.getElementById('lv1').innerHTML=svgFull+'<p>Version Complète (packaging)</p>';
+  document.getElementById('lv2').innerHTML=svgLight+'<p style="color:rgba(250,246,239,.6)">Version Fond Clair</p>';
+  document.getElementById('lv3').innerHTML=svgMini+'<p>Version Minimale (icône)</p>';
+}
+
+function downloadLogo(type){
+  const svgs={
+    dark:`<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#E8C97A"/><stop offset="50%" style="stop-color:#C9A84C"/><stop offset="100%" style="stop-color:#A07830"/></linearGradient></defs><circle cx="300" cy="300" r="290" fill="#1A1208"/><circle cx="300" cy="300" r="278" fill="none" stroke="url(#g)" stroke-width="1.5" opacity=".65"/><circle cx="300" cy="300" r="240" fill="none" stroke="url(#g)" stroke-width=".7" opacity=".25"/><g transform="translate(300,112)"><path d="M0,-16 L4,-4 L16,0 L4,4 L0,16 L-4,4 L-16,0 L-4,-4 Z" fill="url(#g)"/></g><g transform="translate(300,488)"><path d="M0,-16 L4,-4 L16,0 L4,4 L0,16 L-4,4 L-16,0 L-4,-4 Z" fill="url(#g)"/></g><line x1="110" y1="287" x2="205" y2="287" stroke="url(#g)" stroke-width=".8" opacity=".5"/><line x1="395" y1="287" x2="490" y2="287" stroke="url(#g)" stroke-width=".8" opacity=".5"/><g opacity=".55"><ellipse cx="185" cy="235" rx="22" ry="9" fill="#4A5E3A" transform="rotate(-35,185,235)"/><ellipse cx="165" cy="256" rx="17" ry="7" fill="#4A5E3A" transform="rotate(-55,165,256)"/><path d="M195,218 Q178,255 176,292" stroke="#4A5E3A" stroke-width="1.5" fill="none"/><circle cx="168" cy="260" r="4" fill="#C9A84C" opacity=".65"/></g><g opacity=".55"><ellipse cx="415" cy="235" rx="22" ry="9" fill="#4A5E3A" transform="rotate(35,415,235)"/><ellipse cx="435" cy="256" rx="17" ry="7" fill="#4A5E3A" transform="rotate(55,435,256)"/><path d="M405,218 Q422,255 424,292" stroke="#4A5E3A" stroke-width="1.5" fill="none"/><circle cx="432" cy="260" r="4" fill="#C9A84C" opacity=".65"/></g><text x="300" y="292" font-family="Georgia,serif" font-size="80" font-weight="300" fill="url(#g)" text-anchor="middle" letter-spacing="13">MERY</text><text x="300" y="368" font-family="Georgia,serif" font-size="80" font-weight="300" fill="#FAF6EF" text-anchor="middle" letter-spacing="17">BIO</text><line x1="207" y1="302" x2="393" y2="302" stroke="url(#g)" stroke-width=".6" opacity=".45"/><text x="300" y="425" font-family="Trebuchet MS,sans-serif" font-size="13" fill="#C9A84C" text-anchor="middle" letter-spacing="5" opacity=".8">BEAUTÉ NATURELLE · MAROC</text></svg>`,
+    light:`<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#B8922A"/><stop offset="100%" style="stop-color:#8B6820"/></linearGradient></defs><circle cx="300" cy="300" r="290" fill="#FAF6EF"/><circle cx="300" cy="300" r="278" fill="none" stroke="url(#g)" stroke-width="1.5" opacity=".5"/><g transform="translate(300,112)"><path d="M0,-14 L3.5,-3.5 L14,0 L3.5,3.5 L0,14 L-3.5,3.5 L-14,0 L-3.5,-3.5 Z" fill="url(#g)"/></g><g transform="translate(300,488)"><path d="M0,-14 L3.5,-3.5 L14,0 L3.5,3.5 L0,14 L-3.5,3.5 L-14,0 L-3.5,-3.5 Z" fill="url(#g)"/></g><text x="300" y="292" font-family="Georgia,serif" font-size="80" font-weight="300" fill="url(#g)" text-anchor="middle" letter-spacing="13">MERY</text><text x="300" y="368" font-family="Georgia,serif" font-size="80" font-weight="300" fill="#1A1208" text-anchor="middle" letter-spacing="17">BIO</text><line x1="207" y1="302" x2="393" y2="302" stroke="url(#g)" stroke-width=".6" opacity=".4"/><text x="300" y="425" font-family="Trebuchet MS,sans-serif" font-size="13" fill="#8B6820" text-anchor="middle" letter-spacing="5" opacity=".8">BEAUTÉ NATURELLE · MAROC</text></svg>`,
+    mini:`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#E8C97A"/><stop offset="100%" style="stop-color:#A07830"/></linearGradient></defs><circle cx="100" cy="100" r="96" fill="#1A1208"/><circle cx="100" cy="100" r="90" fill="none" stroke="url(#g)" stroke-width="1.5" opacity=".6"/><text x="100" y="93" font-family="Georgia,serif" font-size="28" font-weight="300" fill="url(#g)" text-anchor="middle" letter-spacing="4">MERY</text><line x1="36" y1="100" x2="164" y2="100" stroke="url(#g)" stroke-width=".7" opacity=".4"/><text x="100" y="125" font-family="Georgia,serif" font-size="28" font-weight="300" fill="#FAF6EF" text-anchor="middle" letter-spacing="5">BIO</text></svg>`
+  };
+  const blob=new Blob([svgs[type]],{type:'image/svg+xml'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=`merybio-logo-${type}.svg`;a.click();
+  URL.revokeObjectURL(url);
+  showToast('✦ Logo téléchargé !');
+}
+
+// ============ NAVIGATION ============
+function scrollTo_(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'});}
+function showPage(page){window.scrollTo(0,0);}
+
+// ============ TOAST ============
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
+
+// ============ KEYBOARD ============
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.modal-overlay.active').forEach(m=>m.classList.remove('active'));closeCart();}});
+
+// ============ SCROLL HEADER ============
+window.addEventListener('scroll',()=>{const h=document.querySelector('header');h.style.boxShadow=window.scrollY>80?'0 4px 20px rgba(26,18,8,.08)':'none';});
+
+// ============ INIT ============
+renderProducts('all');renderForever();updateCart();updateUserUI();
+</script>
+
+</body>
+</html>
